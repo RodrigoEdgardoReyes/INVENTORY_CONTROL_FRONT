@@ -1,17 +1,29 @@
 export interface DashboardStats {
-  todayRevenue: number;
-  todayServices: number;
-  todayProducts: number;
-  todayProfit: number;
-  totalProducts: number;
-  lowStockCount: number;
+  date: string;
+  sales: {
+    total: number;
+    count: number;
+    profit: number;
+  };
+  services: {
+    total: number;
+    count: number;
+    commissions: number;
+  };
+  purchases: {
+    total: number;
+    count: number;
+  };
+  globalTotal: number;
 }
 
-export interface RecentMovement {
+export type MovementType = 'SALE' | 'SERVICE' | 'PURCHASE';
+
+export interface DashboardMovement {
   id: string;
-  type: 'SALE' | 'SERVICE' | 'PURCHASE';
+  type: MovementType;
+  title: string;
   description: string;
   amount: number;
-  createdAt: string;
-  userName: string;
+  date: string;
 }
