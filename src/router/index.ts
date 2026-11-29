@@ -136,6 +136,18 @@ const routes: RouteRecordRaw[] = [
         component: () => import("@/views/sales/SaleDetail.vue"),
         meta: { requiresAuth: true, module: "hasExits" },
       },
+      {
+        path: "/purchases",
+        name: "PurchaseList",
+        component: () => import("@/views/purchases/PurchaseList.vue"),
+        meta: { requiresAuth: true, module: "hasEntries" },
+      },
+      {
+        path: "/purchases/create",
+        name: "PurchaseCreate",
+        component: () => import("@/views/purchases/PurchaseCreate.vue"),
+        meta: { requiresAuth: true, module: "hasEntries" },
+      },
     ],
   },
 

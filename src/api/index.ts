@@ -11,6 +11,8 @@ import { categoryMock } from './mocks/category.mock';
 import { serviceApiReal } from './service.api';
 import { serviceMock } from './mocks/service.mock';
 import { saleApiReal } from './sale.api';
+import { supplierApiReal } from './supplier.api';
+import { purchaseApiReal } from './purchase.api';
 // import { saleMock } from './mocks/sale.mock';
 
 // ─────────────────────────────────────────────
@@ -23,6 +25,8 @@ const USE_MOCK_PRODUCTS = import.meta.env.VITE_USE_MOCK_PRODUCTS === 'true';
 const USE_MOCK_CATEGORIES = import.meta.env.VITE_USE_MOCK_CATEGORIES === 'true';
 const USE_MOCK_SERVICES = import.meta.env.VITE_USE_MOCK_SERVICES === 'true';
 const USE_MOCK_SALES = import.meta.env.VITE_USE_MOCK_SALES === 'true';
+const USE_MOCK_SUPPLIERS = import.meta.env.VITE_USE_MOCK_SUPPLIERS === 'true';
+const USE_MOCK_PURCHASES = import.meta.env.VITE_USE_MOCK_PURCHASES === 'true';
 
 // Log de modo (util para debug)
 if(import.meta.env.DEV){
@@ -33,7 +37,9 @@ console.log(
   `Products=${USE_MOCK_PRODUCTS ? '🎭 MOCK' : '🌐 REAL'} | ` +
   `Categories=${USE_MOCK_CATEGORIES ? '🎭 MOCK' : '🌐 REAL'} | ` +
   `Services=${USE_MOCK_SERVICES ? '🎭 MOCK' : '🌐 REAL'} | ` +
-  `Sales=${USE_MOCK_SALES ? '🎭 MOCK' : '🌐 REAL'}`
+  `Sales=${USE_MOCK_SALES ? '🎭 MOCK' : '🌐 REAL'} | ` +
+  `Suppliers=${USE_MOCK_SUPPLIERS ? '🎭 MOCK' : '🌐 REAL'} | ` +
+  `Purchases=${USE_MOCK_PURCHASES ? '🎭 MOCK' : '🌐 REAL'}`
 );
 console.log(`🌐 API Base: ${import.meta.env.VITE_API_URL}`);
 }
@@ -48,6 +54,8 @@ export const productApi = USE_MOCK_PRODUCTS ? productMock : productApiReal;
 export const categoryApi = USE_MOCK_CATEGORIES ? categoryMock : categoryApiReal;
 export const serviceApi = USE_MOCK_SERVICES ?serviceMock : serviceApiReal; 
 export const saleApi = saleApiReal;
+export const supplierApi = supplierApiReal;
+export const purchaseApi = purchaseApiReal;
 
 // Exporta el tipo común (ambos tienen la misma interfaz)
 export type AuthApi = typeof authApiReal;
