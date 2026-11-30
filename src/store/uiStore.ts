@@ -1,37 +1,50 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
+
+export type ThemeMode = 'light' | 'dark';
 
 export const useUIStore = defineStore('ui', () => {
-  const sidebarOpen = ref(true);
-  const toasts = ref<Array<{
-    id: number;
-    message: string;
-    type: 'success' | 'error' | 'warning';
-  }>>([]);
+   // ─────────────────────────────────────────
+  // ESTADO
+  // ─────────────────────────────────────────
+  const isSidebarOpen = ref<boolean>(localStorage.getItem('ui_sidebar') !== 'closed');
+  const theme = ref<ThemeMode>((localStorage.getItem('ui_theme') as ThemeMode) || 'light');
 
-  let toastId = 0;
-
+  // ─────────────────────────────────────────
+  // ACCIONES
+  // ─────────────────────────────────────────
   function toggleSidebar() {
-    sidebarOpen.value = !sidebarOpen.value;
+    isSidebarOpen.value = !isSidebarOpen.value;
+    localStorage.setItem('ui_sidebar', isSidebarOpen.value ? 'open' : 'closed');
   }
 
-  function addToast(message: string, type: 'success' | 'error' | 'warning' = 'success') {
-    const id = ++toastId;
-    toasts.value.push({ id, message, type });
-    setTimeout(() => {
-      removeToast(id);
-    }, 5000);
+function toggleTheme() {
+    theme.value = theme.value === 'light' ? 'dark' : 'light';
+    applyTheme(theme.value);
+    localStorage.setItem('ui_theme', theme.value);
   }
 
-  function removeToast(id: number) {
-    toasts.value = toasts.value.filter(t => t.id !== id);
+  // ─────────────────────────────────────────
+  // EFECTOS SECUNDARIOS (Aplicar clases al HTML)
+  // ─────────────────────────────────────────
+  function applyTheme(newTheme: ThemeMode) {
+    const root = document.documentElement;
+    if (newTheme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
   }
+
+  // Observar cambios de tema
+  watch(theme, (newTheme) => {
+    applyTheme(newTheme);
+  }, { immediate: true }); // immediate hace que se aplique al cargar
 
   return {
-    sidebarOpen,
-    toasts,
+    isSidebarOpen,
+    theme,
     toggleSidebar,
-    addToast,
-    removeToast
+    toggleTheme,
   };
 });
